@@ -2,12 +2,15 @@
 # Kiro CLI pre block. Keep at the top of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
 
+# Put Homebrew on PATH (nvim, tmux, rbenv, zoxide, fnm, fzf, ...). Must come first.
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
 # Initialization code for rbenv, zoxide, fnm, and pyenv.
 # Must run before Powerlevel10k instant prompt to avoid console output warnings.
 eval "$(rbenv init - zsh)"
 eval "$(zoxide init zsh)"
 eval "$(fnm env --use-on-cd --shell zsh)"
-eval "$(pyenv virtualenv-init -)"
+command -v pyenv >/dev/null && eval "$(pyenv virtualenv-init -)"
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -86,5 +89,5 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH=/Users/hanad/.opencode/bin:$PATH
 
 # Entire CLI shell completion
-autoload -Uz compinit && compinit && source <(entire completion zsh)
+autoload -Uz compinit && compinit
 
